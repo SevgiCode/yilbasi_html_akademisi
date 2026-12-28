@@ -1,0 +1,1309 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yılbaşı HTML Akademisi</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        --navy: #14213d;
+        --blue: #2563eb;
+        --ice: #eaf5ff;
+        --red: #dc2626;
+        --green: #15803d;
+        --gold: #f59e0b;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #172033;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background:
+          radial-gradient(
+            circle at 10% 10%,
+            rgba(255, 255, 255, 0.9) 0 2px,
+            transparent 3px
+          ),
+          radial-gradient(
+            circle at 80% 25%,
+            rgba(255, 255, 255, 0.8) 0 2px,
+            transparent 3px
+          ),
+          linear-gradient(145deg, #dbeafe, #f8fafc 48%, #fee2e2);
+        background-size:
+          90px 90px,
+          130px 130px,
+          auto;
+      }
+      header {
+        color: white;
+        text-align: center;
+        padding: 30px 16px 26px;
+        background: linear-gradient(115deg, #102a56, #1d4ed8 55%, #b91c1c);
+        border-bottom: 5px solid #fbbf24;
+      }
+      header h1 {
+        margin: 0;
+        font-size: clamp(27px, 5vw, 42px);
+      }
+      header p {
+        margin: 9px 0 0;
+        font-size: 16px;
+        color: #eff6ff;
+      }
+      .wrap {
+        max-width: 1120px;
+        margin: 22px auto;
+        padding: 0 16px 35px;
+      }
+      .intro {
+        background: rgba(255, 255, 255, 0.9);
+        border: 1px solid #dbeafe;
+        border-radius: 18px;
+        padding: 16px 19px;
+        margin-bottom: 16px;
+        box-shadow: 0 8px 24px rgba(30, 64, 175, 0.08);
+      }
+      .intro strong {
+        color: #1d4ed8;
+      }
+      .menu {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 11px;
+        margin-bottom: 14px;
+      }
+      .mode {
+        cursor: pointer;
+        border: 2px solid #dbeafe;
+        border-radius: 16px;
+        padding: 14px 12px;
+        background: white;
+        color: #172033;
+        text-align: left;
+        min-height: 104px;
+        transition: 0.18s;
+      }
+      .mode:hover {
+        transform: translateY(-3px);
+        border-color: #60a5fa;
+      }
+      .mode.active {
+        border-color: #2563eb;
+        background: #eff6ff;
+        box-shadow: 0 4px 12px #2563eb20;
+      }
+      .mode b {
+        display: block;
+        font-size: 16px;
+        margin-bottom: 5px;
+      }
+      .mode span {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.35;
+      }
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin: 14px 0;
+      }
+      .difficulty {
+        display: flex;
+        gap: 7px;
+        flex-wrap: wrap;
+      }
+      button {
+        font: inherit;
+      }
+      .diff,
+      .toolbtn {
+        border: 0;
+        border-radius: 999px;
+        padding: 9px 15px;
+        cursor: pointer;
+        background: #e2e8f0;
+        color: #334155;
+        font-weight: 700;
+      }
+      .diff.active {
+        background: #1d4ed8;
+        color: white;
+      }
+      .toolbtn {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+      }
+      .toolbtn:hover {
+        background: #eff6ff;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 9px;
+        margin-bottom: 12px;
+      }
+      .stat {
+        background: white;
+        border: 1px solid #dbeafe;
+        border-radius: 13px;
+        padding: 10px;
+        text-align: center;
+        font-weight: 700;
+        color: #334155;
+      }
+      .stat small {
+        display: block;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .stat strong {
+        color: #1d4ed8;
+        font-size: 20px;
+      }
+      .panel {
+        background: rgba(255, 255, 255, 0.96);
+        border: 1px solid #dbeafe;
+        border-radius: 22px;
+        padding: 22px;
+        box-shadow: 0 14px 35px rgba(30, 64, 175, 0.1);
+      }
+      .panelhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .panel h2 {
+        margin: 0 0 8px;
+        color: #14213d;
+      }
+      .level {
+        color: #64748b;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .progress {
+        height: 10px;
+        border-radius: 99px;
+        background: #e2e8f0;
+        overflow: hidden;
+        margin: 14px 0 19px;
+      }
+      .progress > div {
+        height: 100%;
+        width: 0;
+        background: linear-gradient(90deg, #2563eb, #22c55e);
+        transition: width 0.25s;
+      }
+      .question {
+        font-size: 20px;
+        font-weight: 800;
+        line-height: 1.4;
+        margin: 8px 0 15px;
+      }
+      .sub {
+        color: #64748b;
+        margin: -5px 0 15px;
+      }
+      .answers {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .answer {
+        cursor: pointer;
+        text-align: left;
+        padding: 13px 15px;
+        border: 2px solid #dbeafe;
+        border-radius: 13px;
+        background: #f8fbff;
+        color: #172033;
+        font-weight: 700;
+        min-height: 50px;
+        transition: 0.15s;
+      }
+      .answer:hover:not(:disabled) {
+        border-color: #60a5fa;
+        background: #eff6ff;
+      }
+      .answer:disabled {
+        cursor: default;
+        opacity: 0.88;
+      }
+      .answer.correct {
+        border-color: #22c55e;
+        background: #dcfce7;
+        color: #166534;
+      }
+      .answer.wrong {
+        border-color: #ef4444;
+        background: #fee2e2;
+        color: #991b1b;
+      }
+      .preview {
+        background: #f8fafc;
+        border: 1px dashed #94a3b8;
+        border-radius: 14px;
+        padding: 17px;
+        margin: 12px 0 16px;
+        min-height: 78px;
+      }
+      .preview h1,
+      .preview h2,
+      .preview p {
+        margin-top: 5px;
+        margin-bottom: 8px;
+      }
+      .codebox {
+        background: #101827;
+        color: #e2e8f0;
+        border-radius: 14px;
+        padding: 16px;
+        overflow-x: auto;
+        font:
+          15px/1.8 Consolas,
+          monospace;
+        white-space: pre-wrap;
+        margin: 12px 0;
+      }
+      .codebox .missing {
+        color: #fca5a5;
+        background: #7f1d1d;
+        padding: 2px 5px;
+        border-radius: 5px;
+      }
+      .token-area {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+        margin: 14px 0;
+      }
+      .token {
+        cursor: pointer;
+        border: 2px solid #bfdbfe;
+        border-radius: 10px;
+        background: #eff6ff;
+        padding: 10px 12px;
+        color: #1e3a8a;
+        font-weight: 700;
+      }
+      .token.used {
+        opacity: 0.35;
+        cursor: default;
+        text-decoration: line-through;
+      }
+      .built {
+        min-height: 54px;
+        border: 2px dashed #93c5fd;
+        border-radius: 12px;
+        padding: 12px;
+        background: #f8fbff;
+        color: #334155;
+        margin: 12px 0;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+        align-items: center;
+      }
+      .built span {
+        background: #dbeafe;
+        border-radius: 7px;
+        padding: 5px 8px;
+        font:
+          13px Consolas,
+          monospace;
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+      }
+      .primary,
+      .secondary {
+        border: 0;
+        border-radius: 11px;
+        padding: 11px 17px;
+        cursor: pointer;
+        font-weight: 800;
+      }
+      .primary {
+        color: white;
+        background: #1d4ed8;
+      }
+      .primary:hover {
+        background: #1e40af;
+      }
+      .secondary {
+        background: #e2e8f0;
+        color: #334155;
+      }
+      .secondary:hover {
+        background: #cbd5e1;
+      }
+      .feedback {
+        min-height: 28px;
+        font-weight: 800;
+        margin-top: 13px;
+      }
+      .feedback.good {
+        color: #15803d;
+      }
+      .feedback.bad {
+        color: #b91c1c;
+      }
+      .fact {
+        margin-top: 12px;
+        background: #fffbeb;
+        border-left: 5px solid #f59e0b;
+        padding: 11px 13px;
+        border-radius: 9px;
+        color: #78350f;
+      }
+      .snow {
+        font-size: 23px;
+        letter-spacing: 5px;
+      }
+      .hidden {
+        display: none !important;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 5;
+        display: none;
+        place-items: center;
+        background: #0f172acc;
+        padding: 18px;
+      }
+      .overlay.show {
+        display: grid;
+      }
+      .modal {
+        background: white;
+        border-radius: 22px;
+        max-width: 470px;
+        width: 100%;
+        padding: 28px;
+        text-align: center;
+        box-shadow: 0 20px 60px #0005;
+      }
+      .modal h2 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+      .bigstars {
+        font-size: 38px;
+        margin: 12px;
+      }
+      footer {
+        text-align: center;
+        color: #64748b;
+        padding: 16px;
+        font-size: 13px;
+      }
+      @media (max-width: 800px) {
+        .menu {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        .stats {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .answers {
+          grid-template-columns: 1fr;
+        }
+        .panel {
+          padding: 16px;
+        }
+        .mode {
+          min-height: 90px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="snow">❄️ ✦ ❄️ ✦ ❄️</div>
+      <h1>🎄 Yılbaşı HTML Akademisi</h1>
+      <p>Yılbaşı web sayfasını kurtar ve HTML ustası unvanını kazan!</p>
+    </header>
+
+    <main class="wrap">
+      <div class="intro">
+        <strong>🎁 Görevin:</strong> Noel Baba bir yılbaşı web sayfası hazırladı
+        ama bazı etiketler ve CSS özellikleri karıştı. Görevleri çöz, puan topla
+        ve sayfanın yeni yıla hazır olmasına yardım et!
+      </div>
+
+      <nav class="menu">
+        <button class="mode active" data-mode="find">
+          <b>🔎 1. Etiketi Bul</b
+          ><span>HTML etiketini görevine göre tanı.</span>
+        </button>
+        <button class="mode" data-mode="repair">
+          <b>🛠️ 2. Sayfayı Onar</b
+          ><span>HTML kodunda neyin eksik olduğunu bul.</span>
+        </button>
+        <button class="mode" data-mode="build">
+          <b>🏗️ 3. Kartpostal Oluştur</b
+          ><span>HTML yapısını oluşturmak için parçaları sırala.</span>
+        </button>
+        <button class="mode" data-mode="style">
+          <b>🎨 4. CSS Büyüsü</b
+          ><span>İstediğin görünüm için doğru CSS özelliğini seç.</span>
+        </button>
+      </nav>
+
+      <div class="toolbar">
+        <div class="difficulty">
+          <button class="diff active" data-diff="easy">🙂 Kolay</button>
+          <button class="diff" data-diff="medium">😎 Orta</button>
+          <button class="diff" data-diff="hard">🔥 Zor</button>
+        </div>
+        <div>
+          <button class="toolbtn" id="hintBtn">💡 İpucu</button>
+          <button class="toolbtn" id="restartBtn">↻ Baştan Başla</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><small>PUAN</small><strong id="score">0</strong></div>
+        <div class="stat">
+          <small>SERİ 🔥</small><strong id="streak">0</strong>
+        </div>
+        <div class="stat">
+          <small>GÖREV</small><strong id="number">1/5</strong>
+        </div>
+        <div class="stat">
+          <small>SÜRE ⏱️</small><strong id="timer">--</strong>
+        </div>
+        <div class="stat">
+          <small>YILDIZ ⭐</small><strong id="stars">0</strong>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panelhead">
+          <div>
+            <h2 id="modeTitle">🔎 Etiketi Bul</h2>
+            <div class="level" id="levelText">Seviye 1 · Yılbaşı görevi</div>
+          </div>
+          <div class="level" id="progressText">0 / 5</div>
+        </div>
+        <div class="progress"><div id="progressFill"></div></div>
+        <div id="gameArea"></div>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <div class="fact hidden" id="fact"></div>
+        <div class="actions">
+          <button class="primary hidden" id="nextBtn">Sonraki Görev ➜</button>
+        </div>
+      </section>
+    </main>
+    <footer>🎄 HTML + CSS · Yılbaşı Tekrarı · Mutlu Yıllar! 🎄</footer>
+
+    <div class="overlay" id="overlay">
+      <div class="modal">
+        <div class="snow">🎉 ❄️ 🎉</div>
+        <h2 id="modalTitle">Harika!</h2>
+        <div class="bigstars" id="modalStars">⭐⭐⭐</div>
+        <p id="modalText">Görevi tamamladın!</p>
+        <p id="modalBadge"></p>
+        <button class="primary" id="modalBtn">Devam Et</button>
+      </div>
+    </div>
+
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      const tagQuestions = {
+        easy: [
+          {
+            q: "Ana başlık için hangi etiket kullanılır?",
+            opts: ["<h1>", "<p>", "<img>", "<li>"],
+            a: 0,
+            why: "<h1> ana ve en önemli başlık için kullanılır.",
+          },
+          {
+            q: "Normal bir paragraf için hangi etiket kullanılır?",
+            opts: ["<ul>", "<p>", "<a>", "<br>"],
+            a: 1,
+            why: "<p> paragraf, yani metin bloğu anlamına gelir.",
+          },
+          {
+            q: "Hangi etiket görsel ekler?",
+            opts: ["<strong>", "<h2>", "<img>", "<ol>"],
+            a: 2,
+            why: "<img> görsel eklemek için kullanılır. Görsel yolu src özelliğiyle verilir.",
+          },
+          {
+            q: "Hangi etiket yeni satıra geçer?",
+            opts: ["<br>", "<li>", "<em>", "<a>"],
+            a: 0,
+            why: "<br> yeni satıra geçer.",
+          },
+          {
+            q: "Başka bir sayfaya bağlantı veren etiket hangisidir?",
+            opts: ["<p>", "<a>", "<b>", "<h3>"],
+            a: 1,
+            why: "<a> bağlantı oluşturur; adres href ile belirtilir.",
+          },
+        ],
+        medium: [
+          {
+            q: "Maddeli liste hangi etiketle oluşturulur?",
+            opts: ["<ol>", "<li>", "<ul>", "<p>"],
+            a: 2,
+            why: "<ul> sırasız liste oluşturur, <li> ise her bir maddedir.",
+          },
+          {
+            q: "Numaralı liste hangi etiketle oluşturulur?",
+            opts: ["<ol>", "<ul>", "<br>", "<em>"],
+            a: 0,
+            why: "<ol> sıralı, numaralı liste oluşturur.",
+          },
+          {
+            q: "Önemli metni, genellikle kalın gösteren etiket hangisidir?",
+            opts: ["<i>", "<strong>", "<br>", "<img>"],
+            a: 1,
+            why: "<strong> önemli metni belirtir.",
+          },
+          {
+            q: "Metni italik ve vurgulu yapan etiket hangisidir?",
+            opts: ["<em>", "<li>", "<h1>", "<ul>"],
+            a: 0,
+            why: "<em> vurgulu metni belirtir ve çoğunlukla italik gösterilir.",
+          },
+          {
+            q: "Listedeki tek bir madde için hangi etiket kullanılır?",
+            opts: ["<ol>", "<li>", "<a>", "<p>"],
+            a: 1,
+            why: "<li> <ul> veya <ol> listesindeki bir maddeyi belirtir.",
+          },
+        ],
+        hard: [
+          {
+            q: "Başlık etiketlerinin en küçüğü hangisidir?",
+            opts: ["<h1>", "<h3>", "<h6>", "<h2>"],
+            a: 2,
+            why: "Başlıklar <h1> (en önemli) ile <h6> (en az önemli) arasında gider.",
+          },
+          {
+            q: "Kullanıcıdan metin girişi almak için hangi etiket kullanılır?",
+            opts: ["<input>", "<img>", "<strong>", "<ol>"],
+            a: 0,
+            why: "<input> veri giriş alanı oluşturur.",
+          },
+          {
+            q: "Formdaki bir alanın etiketini hangi etiket tanımlar?",
+            opts: ["<button>", "<label>", "<section>", "<footer>"],
+            a: 1,
+            why: "<label> form alanının etiketini tanımlar.",
+          },
+          {
+            q: "Daha uzun bir mesaj alanı hangi etiketle oluşturulur?",
+            opts: ["<textarea>", "<br>", "<h4>", "<em>"],
+            a: 0,
+            why: "<textarea> daha uzun metin girişine izin verir.",
+          },
+          {
+            q: "Butonu hangi etiket temsil eder?",
+            opts: ["<button>", "<li>", "<title>", "<ul>"],
+            a: 0,
+            why: "<button> kullanıcının tıklayabileceği bir buton oluşturur.",
+          },
+        ],
+      };
+
+      const repairQuestions = {
+        easy: [
+          {
+            q: "Kodda ana başlık etiketi eksik. Hangi etiket olmalı?",
+            code: "<span class='missing'>?</span> Mutlu Yıllar! </h1>",
+            opts: ["<h1>", "<p>", "<img>"],
+            a: 0,
+            why: "Başlık <h1> ile başlar ve </h1> ile biter.",
+          },
+          {
+            q: "Bir paragraf göstermek istiyoruz. Hangi açılış etiketi eksik?",
+            code: "<span class='missing'>?</span> Size çok mutluluk diliyorum. </p>",
+            opts: ["<a>", "<p>", "<ul>"],
+            a: 1,
+            why: "Paragraf <p> ile açılır ve </p> ile kapanır.",
+          },
+          {
+            q: "Görselin görünmesi için hangi etiket eksik?",
+            code: "<span class='missing'>?</span> src='snow.jpg' alt='Kar'>",
+            opts: ["<img", "<p", "<h2"],
+            a: 0,
+            why: "Görsel <img> ile eklenir; yol src ile belirtilir.",
+          },
+          {
+            q: "Paragrafı kapatmak için hangi etiket gerekir?",
+            code: "<p>Yeni yıl dileğim.<span class='missing'>?</span>",
+            opts: ["</h1>", "</p>", "<br>"],
+            a: 1,
+            why: "Açılan her paragraf </p> ile kapatılır.",
+          },
+          {
+            q: "Liste maddesi için hangi etiket eksik?",
+            code: "<ul><span class='missing'>?</span>Sağlık</li></ul>",
+            opts: ["<li>", "<ol>", "<a>"],
+            a: 0,
+            why: "Listedeki her madde <li> ile başlar ve </li> ile biter.",
+          },
+        ],
+        medium: [
+          {
+            q: "Kod bir bağlantı göstermeli. Hangi açılış etiketi eksik?",
+            code: "<span class='missing'>?</span> href='https://example.com'>Sayfayı ziyaret et</a>",
+            opts: ["<a", "<img", "<p"],
+            a: 0,
+            why: "Bağlantı <a href='adres'> ile başlar.",
+          },
+          {
+            q: "Numaralı listeyi hangi etiket kapatır?",
+            code: "<ol><li>Birinci</li><li>İkinci</li><span class='missing'>?</span>",
+            opts: ["</ul>", "</ol>", "</li>"],
+            a: 1,
+            why: "<ol> ile başlayan liste </ol> ile kapanır.",
+          },
+          {
+            q: "Önemli metni hangi etiket kapatmalı?",
+            code: "<p>Bu <strong>önemli bir mesaj<span class='missing'>?</span></p>",
+            opts: ["</strong>", "</em>", "</h2>"],
+            a: 0,
+            why: "<strong> ile işaretlenen metin </strong> ile kapanır.",
+          },
+          {
+            q: "Görselin yolunu hangi özellik içerir?",
+            code: "<img <span class='missing'>?</span>='tree.jpg' alt='Ağaç'>",
+            opts: ["href", "src", "color"],
+            a: 1,
+            why: "src özelliği görselin yolunu içerir.",
+          },
+          {
+            q: "Başlığı hangi etiket kapatır?",
+            code: "<h2>Yeni yıl dilekleri<span class='missing'>?</span>",
+            opts: ["</p>", "</h2>", "</h1>"],
+            a: 1,
+            why: "<h2> ile başlayan başlık </h2> ile kapanır.",
+          },
+        ],
+        hard: [
+          {
+            q: "Uzun mesaj alanını hangi etiket kapatır?",
+            code: "<textarea placeholder='Dileğini yaz...'><span class='missing'>?</span>",
+            opts: ["</textarea>", "</input>", "</label>"],
+            a: 0,
+            why: "textarea alanı </textarea> ile kapanır.",
+          },
+          {
+            q: "Formu hangi etiket kapatmalı?",
+            code: "<form><label>İsim</label><input type='text'><span class='missing'>?</span>",
+            opts: ["</section>", "</form>", "</button>"],
+            a: 1,
+            why: "Form <form> ile başlar ve </form> ile kapanır.",
+          },
+          {
+            q: "Sayfanın alt bölümünün etrafında hangi etiket olmalı?",
+            code: "<span class='missing'>?</span>2027 · Hazırlayan: Ana</footer>",
+            opts: ["<header>", "<footer>", "<main>"],
+            a: 1,
+            why: "<footer> sayfanın alt bölümünü belirtir.",
+          },
+          {
+            q: "Sayfanın ana içeriği için hangi etiket uygundur?",
+            code: "<header>...</header><span class='missing'>?</span>Ana içerik</main>",
+            opts: ["<main>", "<title>", "<label>"],
+            a: 0,
+            why: "<main> sayfanın ana içeriğini barındırır.",
+          },
+          {
+            q: "İlgili içeriği gruplamak için hangi etiket uygundur?",
+            code: "<span class='missing'>?</span><h2>Dileklerim</h2><p>...</p></section>",
+            opts: ["<section>", "<img>", "<br>"],
+            a: 0,
+            why: "<section> ilgili içeriği ayrı bir bölümde gruplar.",
+          },
+        ],
+      };
+
+      const cssQuestions = {
+        easy: [
+          {
+            q: "Metnin kırmızı olmasını istiyorsun. Hangi CSS özelliği bunu değiştirir?",
+            opts: ["color", "font-size", "width"],
+            a: 0,
+            why: "color metnin rengini değiştirir.",
+          },
+          {
+            q: "Bölümün arka planının mavi olmasını istiyorsun. Neyi kullanırsın?",
+            opts: ["text-align", "background-color", "border"],
+            a: 1,
+            why: "background-color arka plan rengini değiştirir.",
+          },
+          {
+            q: "Başlığın ortada olmasını istiyorsun. Hangi özellik?",
+            opts: ["text-align", "border-radius", "width"],
+            a: 0,
+            why: "text-align: center metni ortalar.",
+          },
+          {
+            q: "Harflerin daha büyük olmasını istiyorsun. Hangi özellik?",
+            opts: ["font-size", "color", "padding"],
+            a: 0,
+            why: "font-size metnin boyutunu değiştirir.",
+          },
+          {
+            q: "Metnin rengini mavi yapmak istiyorsun. Hangi özellik?",
+            opts: ["background-color", "color", "border"],
+            a: 1,
+            why: "color metnin rengini belirler.",
+          },
+        ],
+        medium: [
+          {
+            q: "Kartın etrafında çerçeve olmasını istiyorsun. Hangi özellik?",
+            opts: ["border", "padding", "text-align"],
+            a: 0,
+            why: "border öğenin etrafına çerçeve ekler.",
+          },
+          {
+            q: "Kartın köşelerinin yuvarlak olmasını istiyorsun. Hangi özellik?",
+            opts: ["width", "border-radius", "font-size"],
+            a: 1,
+            why: "border-radius köşeleri yuvarlar.",
+          },
+          {
+            q: "Görselin 250 piksel genişliğinde olmasını istiyorsun. Hangi özellik?",
+            opts: ["width", "color", "text-align"],
+            a: 0,
+            why: "width öğenin genişliğini belirler.",
+          },
+          {
+            q: "Kutudaki metnin çevresinde iç boşluk olmasını istiyorsun. Hangi özellik?",
+            opts: ["padding", "background-color", "font-size"],
+            a: 0,
+            why: "padding içerik ile çerçeve arasında boşluk oluşturur.",
+          },
+          {
+            q: "display: flex verildiğinde öğeleri yan yana dizen CSS özelliği hangisidir?",
+            opts: ["display", "border", "color"],
+            a: 0,
+            why: "display: flex öğede Flexbox düzenini etkinleştirir.",
+          },
+        ],
+        hard: [
+          {
+            q: "Hangi ifade öğenin arka planını açık mavi yapar?",
+            opts: [
+              "color: lightblue;",
+              "background-color: lightblue;",
+              "text-align: lightblue;",
+            ],
+            a: 1,
+            why: "background-color arka plan rengi için kullanılır.",
+          },
+          {
+            q: "Hangi ifade metni ortalar?",
+            opts: [
+              "text-align: center;",
+              "font-size: center;",
+              "border: center;",
+            ],
+            a: 0,
+            why: "text-align: center; metinsel içeriği ortalar.",
+          },
+          {
+            q: "Hangi ifade 15 piksellik yuvarlak köşeler oluşturur?",
+            opts: ["border: 15px;", "border-radius: 15px;", "padding: 15px;"],
+            a: 1,
+            why: "border-radius: 15px; köşeleri yuvarlar.",
+          },
+          {
+            q: "Hangi ifade kutuyu ebeveynin kullanılabilir alanının %100'ü kadar geniş yapar?",
+            opts: ["width: 100%;", "font-size: 100%;", "color: 100%;"],
+            a: 0,
+            why: "width genişliği belirler. %100 ebeveynin tüm kullanılabilir genişliği demektir.",
+          },
+          {
+            q: "Hangi ifade 2px kalınlığında kırmızı çerçeve oluşturur?",
+            opts: [
+              "border-radius: 2px red;",
+              "border: 2px solid red;",
+              "background-color: red;",
+            ],
+            a: 1,
+            why: "border kalınlık, stil ve renk içerebilir: 2px solid red.",
+          },
+        ],
+      };
+
+      const buildLevels = {
+        easy: [
+          {
+            q: "Yılbaşı kartpostalı için başlık oluşturmak üzere parçaları sırala.",
+            parts: ["<h1>", "Mutlu Yıllar!", "</h1>"],
+            answer: ["<h1>", "Mutlu Yıllar!", "</h1>"],
+            why: "Başlık metni açılış ve kapanış etiketleri arasına yazılır.",
+          },
+          {
+            q: "Bir paragraf oluşturmak üzere parçaları sırala.",
+            parts: ["</p>", "Bol sağlık ve mutluluk!", "<p>"],
+            answer: ["<p>", "Bol sağlık ve mutluluk!", "</p>"],
+            why: "Paragrafın açılış <p> ve kapanış </p> etiketi vardır.",
+          },
+          {
+            q: "Önemli bir mesaj oluşturmak üzere parçaları sırala.",
+            parts: ["</strong>", "<strong>", "Mutluluk!"],
+            answer: ["<strong>", "Mutluluk!", "</strong>"],
+            why: "Önemli içerik strong etiketleri arasına konur.",
+          },
+          {
+            q: "Liste maddesi için parçaları sırala.",
+            parts: ["</li>", "Sağlık", "<li>"],
+            answer: ["<li>", "Sağlık", "</li>"],
+            why: "Her madde <li> ve </li> arasına yazılır.",
+          },
+          {
+            q: "İtalik metin için parçaları sırala.",
+            parts: ["</em>", "Mutlu 2027!", "<em>"],
+            answer: ["<em>", "Mutlu 2027!", "</em>"],
+            why: "<em> ve </em> vurgulu metni çevreler.",
+          },
+        ],
+        medium: [
+          {
+            q: "İki dilek içeren listeyi oluşturmak üzere parçaları sırala.",
+            parts: ["</ul>", "<li>Sağlık</li>", "<ul>", "<li>Mutluluk</li>"],
+            answer: ["<ul>", "<li>Sağlık</li>", "<li>Mutluluk</li>", "</ul>"],
+            why: "li maddeleri ul listesinin içinde yer alır.",
+          },
+          {
+            q: "Numaralı listeyi oluşturmak üzere parçaları sırala.",
+            parts: ["</ol>", "<li>Birinci</li>", "<ol>", "<li>Sonra</li>"],
+            answer: ["<ol>", "<li>Birinci</li>", "<li>Sonra</li>", "</ol>"],
+            why: "Numaralı liste <ol> ile başlar ve </ol> ile biter.",
+          },
+          {
+            q: "Bağlantıyı oluşturmak üzere parçaları sırala.",
+            parts: [
+              "Sayfayı ziyaret et",
+              "</a>",
+              "<a href='https://example.com'>",
+            ],
+            answer: [
+              "<a href='https://example.com'>",
+              "Sayfayı ziyaret et",
+              "</a>",
+            ],
+            why: "Adres, açılış a etiketinin href özelliğine yazılır.",
+          },
+          {
+            q: "Başlık ve paragrafı oluşturmak üzere parçaları sırala.",
+            parts: ["<p>Mutlu 2027!</p>", "<h2>Dileklerim</h2>"],
+            answer: ["<h2>Dileklerim</h2>", "<p>Mutlu 2027!</p>"],
+            why: "Önce başlık, sonra paragraf görüntülenir.",
+          },
+          {
+            q: "Görselin görünmesi için parçaları sırala.",
+            parts: ["alt='Ağaç'>", "<img", "src='tree.jpg'"],
+            answer: ["<img", "src='tree.jpg'", "alt='Ağaç'>"],
+            why: "Görsel img ile oluşturulur; src ve alt onun özellikleridir.",
+          },
+        ],
+        hard: [
+          {
+            q: "İsim alanı olan basit bir form oluşturmak üzere parçaları sırala.",
+            parts: [
+              "</form>",
+              "<input type='text'>",
+              "<form>",
+              "<label>İsim</label>",
+            ],
+            answer: [
+              "<form>",
+              "<label>İsim</label>",
+              "<input type='text'>",
+              "</form>",
+            ],
+            why: "Form label ve input öğelerini içerir.",
+          },
+          {
+            q: "Mesaj alanı oluşturmak üzere parçaları sırala.",
+            parts: ["</textarea>", "<textarea>", "Dileğini yaz..."],
+            answer: ["<textarea>", "Dileğini yaz...", "</textarea>"],
+            why: "Metin, açılış ve kapanış textarea etiketleri arasına yazılır.",
+          },
+          {
+            q: "Temel sayfa yapısını oluşturmak üzere parçaları sırala.",
+            parts: ["</body>", "<body>", "</html>", "İçerik", "<html>"],
+            answer: ["<html>", "<body>", "İçerik", "</body>", "</html>"],
+            why: "Temel yapı html ile başlar; sayfa içeriği body içindedir.",
+          },
+          {
+            q: "Üst bilgi ve ana içeriği oluşturmak üzere parçaları sırala.",
+            parts: ["</main>", "<header>Merhaba!</header>", "<main>", "İçerik"],
+            answer: [
+              "<header>Merhaba!</header>",
+              "<main>",
+              "İçerik",
+              "</main>",
+            ],
+            why: "Header üst bölümdür, main ana içeriği barındırır.",
+          },
+          {
+            q: "Sayfanın alt bölümünü oluşturmak üzere parçaları sırala.",
+            parts: ["</footer>", "<footer>", "Hazırlayan: Ana"],
+            answer: ["<footer>", "Hazırlayan: Ana", "</footer>"],
+            why: "Footer sayfanın alt bölümüyle ilgili bilgileri içerir.",
+          },
+        ],
+      };
+
+      const modes = {
+        find: { title: "🔎 Etiketi Bul", data: tagQuestions },
+        repair: { title: "🛠️ Sayfayı Onar", data: repairQuestions },
+        style: { title: "🎨 CSS Büyüsü", data: cssQuestions },
+      };
+      let mode = "find",
+        difficulty = "easy",
+        index = 0,
+        score = 0,
+        streak = 0,
+        stars = 0;
+      let current = null,
+        answered = false,
+        usedHint = false,
+        timerId = null,
+        seconds = 0;
+      const total = 5;
+
+      function shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function updateStats() {
+        $("score").textContent = score;
+        $("streak").textContent = streak;
+        $("number").textContent = Math.min(index + 1, total) + "/" + total;
+        $("stars").textContent = stars;
+        $("progressText").textContent = index + " / " + total;
+        $("progressFill").style.width = (index / total) * 100 + "%";
+      }
+      function stopTimer() {
+        if (timerId) clearInterval(timerId);
+        timerId = null;
+      }
+      function startTimer() {
+        stopTimer();
+        seconds =
+          difficulty === "easy" ? 35 : difficulty === "medium" ? 28 : 22;
+        $("timer").textContent = seconds;
+        timerId = setInterval(() => {
+          seconds--;
+          $("timer").textContent = seconds;
+          if (seconds <= 0) {
+            stopTimer();
+            if (!answered) {
+              answered = true;
+              streak = 0;
+              $("streak").textContent = streak;
+              $("feedback").textContent =
+                "⏰ Süre doldu! Bir sonraki görevde tekrar dene.";
+              $("feedback").className = "feedback bad";
+              $("fact").textContent =
+                current?.why || "Doğru sırayı kontrol et ve tekrar dene.";
+              $("fact").classList.remove("hidden");
+              disableAnswers();
+              $("nextBtn").classList.remove("hidden");
+            }
+          }
+        }, 1000);
+      }
+      function setMode(nextMode) {
+        mode = nextMode;
+        index = 0;
+        document
+          .querySelectorAll(".mode")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.mode === mode),
+          );
+        render();
+      }
+      function setDifficulty(nextDifficulty) {
+        difficulty = nextDifficulty;
+        index = 0;
+        document
+          .querySelectorAll(".diff")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.diff === difficulty),
+          );
+        render();
+      }
+      function render() {
+        stopTimer();
+        answered = false;
+        usedHint = false;
+        $("feedback").textContent = "";
+        $("feedback").className = "feedback";
+        $("fact").classList.add("hidden");
+        $("nextBtn").classList.add("hidden");
+        $("modeTitle").textContent =
+          mode === "build" ? "🏗️ Kartpostal Oluştur" : modes[mode].title;
+        $("levelText").textContent =
+          "Seviye " +
+          (index + 1) +
+          " · " +
+          (difficulty === "easy"
+            ? "Kolay"
+            : difficulty === "medium"
+              ? "Orta"
+              : "Zor") +
+          " · Yılbaşı görevi";
+        updateStats();
+        if (index >= total) {
+          finishMode();
+          return;
+        }
+        if (mode === "build") renderBuild();
+        else renderChoice();
+        startTimer();
+      }
+      function renderChoice() {
+        const list = modes[mode].data[difficulty];
+        current = list[index % list.length];
+        let html = `<div class="question">${current.q}</div>`;
+        if (mode === "repair")
+          html += `<div class="codebox">${current.code}</div>`;
+        if (mode === "find" && index === 4)
+          html += `<div class="preview"><h1>Mutlu Yıllar!</h1><p>Bol sağlık ve mutluluk!</p></div>`;
+        html += `<div class="answers" id="answers"></div>`;
+        $("gameArea").innerHTML = html;
+        const area = $("answers");
+        current.opts.forEach((opt, i) => {
+          const b = document.createElement("button");
+          b.className = "answer";
+          b.textContent = opt;
+          b.addEventListener("click", () => checkChoice(i, b));
+          area.appendChild(b);
+        });
+      }
+      function checkChoice(choice, button) {
+        if (answered) return;
+        answered = true;
+        stopTimer();
+        const buttons = [...document.querySelectorAll(".answer")];
+        buttons.forEach((b, i) => {
+          b.disabled = true;
+          if (i === current.a) b.classList.add("correct");
+        });
+        if (choice === current.a) {
+          const points = usedHint
+            ? 5
+            : Math.max(5, 10 + Math.floor(seconds / 7));
+          score += points;
+          streak++;
+          stars++;
+          $("feedback").textContent = "✅ Doğru! +" + points + " puan";
+          $("feedback").className = "feedback good";
+        } else {
+          button.classList.add("wrong");
+          streak = 0;
+          $("feedback").textContent =
+            "❄️ Yanlış. Doğru cevaba bak ve aklında tut.";
+          $("feedback").className = "feedback bad";
+        }
+        $("fact").textContent = "💡 " + current.why;
+        $("fact").classList.remove("hidden");
+        updateStats();
+        $("nextBtn").classList.remove("hidden");
+      }
+      function disableAnswers() {
+        document
+          .querySelectorAll(".answer")
+          .forEach((b) => (b.disabled = true));
+      }
+      function renderBuild() {
+        const level = buildLevels[difficulty][index];
+        current = level;
+        const shuffled = shuffle(level.parts);
+        $("gameArea").innerHTML = `
+      <div class="question">${level.q}</div>
+      <p class="sub">Parçalara doğru sırayla tıkla. Yanılırsan son parçayı silebilirsin.</p>
+      <div class="built" id="built"><span style="background:#fef3c7">Sıralaman burada görünecek...</span></div>
+      <div class="token-area" id="tokens"></div>
+      <div class="actions" style="margin-top:8px">
+        <button class="secondary" id="undoBtn">↶ Son Parçayı Sil</button>
+        <button class="secondary" id="clearBtn">Temizle</button>
+        <button class="primary" id="checkBuildBtn">Kontrol Et ✓</button>
+      </div>`;
+        current.selected = [];
+        const tokenArea = $("tokens");
+        shuffled.forEach((part, i) => {
+          const b = document.createElement("button");
+          b.className = "token";
+          b.textContent = part;
+          b.addEventListener("click", () => {
+            if (answered || b.classList.contains("used")) return;
+            b.classList.add("used");
+            current.selected.push({ part, button: b });
+            updateBuilt();
+          });
+          tokenArea.appendChild(b);
+        });
+        $("undoBtn").addEventListener("click", () => {
+          if (answered || !current.selected.length) return;
+          const last = current.selected.pop();
+          last.button.classList.remove("used");
+          updateBuilt();
+        });
+        $("clearBtn").addEventListener("click", () => {
+          if (answered) return;
+          current.selected.forEach((x) => x.button.classList.remove("used"));
+          current.selected = [];
+          updateBuilt();
+        });
+        $("checkBuildBtn").addEventListener("click", checkBuild);
+      }
+      function updateBuilt() {
+        const box = $("built");
+        if (!current.selected.length) {
+          box.innerHTML =
+            "<span style='background:#fef3c7'>Sıralaman burada görünecek...</span>";
+          return;
+        }
+        box.innerHTML = "";
+        current.selected.forEach((x) => {
+          const s = document.createElement("span");
+          s.textContent = x.part;
+          box.appendChild(s);
+        });
+      }
+      function checkBuild() {
+        if (answered) return;
+        const selected = current.selected.map((x) => x.part);
+        if (selected.length !== current.answer.length) {
+          $("feedback").textContent =
+            "Gerekli parça sayısı: " +
+            current.answer.length +
+            ". Hepsini seçtiğinden emin ol.";
+          $("feedback").className = "feedback bad";
+          return;
+        }
+        answered = true;
+        stopTimer();
+        const correct = selected.every((x, i) => x === current.answer[i]);
+        if (correct) {
+          const points = usedHint
+            ? 5
+            : Math.max(5, 15 + Math.floor(seconds / 5));
+          score += points;
+          streak++;
+          stars++;
+          $("feedback").textContent =
+            "🎉 Harika! Doğru sıralama! +" + points + " puan";
+          $("feedback").className = "feedback good";
+        } else {
+          streak = 0;
+          $("feedback").textContent =
+            "🤔 Sıralama doğru değil. Çözüme bak ve yapıyı aklında tut.";
+          $("feedback").className = "feedback bad";
+        }
+        $("fact").textContent =
+          "💡 " + current.why + " Doğru sıralama: " + current.answer.join(" ");
+        $("fact").classList.remove("hidden");
+        document.querySelectorAll(".token").forEach((b) => (b.disabled = true));
+        $("undoBtn").disabled = true;
+        $("clearBtn").disabled = true;
+        $("checkBuildBtn").disabled = true;
+        updateStats();
+        $("nextBtn").classList.remove("hidden");
+      }
+      function giveHint() {
+        if (answered) return;
+        usedHint = true;
+        if (mode === "build") {
+          $("feedback").textContent =
+            "💡 İpucu: Önce açılış etiketini, sonra içeriği seç.";
+        } else {
+          $("feedback").textContent = "💡 İpucu: " + current.why;
+        }
+        $("feedback").className = "feedback";
+      }
+      function next() {
+        if (!answered) return;
+        index++;
+        render();
+      }
+      function finishMode() {
+        stopTimer();
+        $("progressFill").style.width = "100%";
+        $("progressText").textContent = "5 / 5";
+        const earned = Math.min(3, Math.floor(stars / 2));
+        $("gameArea").innerHTML = `
+      <div style="text-align:center;padding:24px 8px">
+        <div style="font-size:48px">🎄🎁⭐</div>
+        <h2>Görev tamamlandı!</h2>
+        <p><strong>${$("modeTitle").textContent}</strong> bölümünü bitirdin.</p>
+        <p>Toplanan puan: <strong>${score}</strong> · Doğru cevap: <strong>${stars}</strong></p>
+        <p>Şimdi başka bir görev seç veya seviyeyi değiştir.</p>
+        <button class="primary" id="replayBtn">Bu Bölümü Tekrar Oyna</button>
+      </div>`;
+        $("replayBtn").addEventListener("click", () => {
+          index = 0;
+          render();
+        });
+        $("feedback").textContent =
+          earned === 3
+            ? "🏅 Sen Yılbaşı HTML ustasısın!"
+            : earned === 2
+              ? "⭐ Harika iş! Çalışmaya devam et."
+              : "🎯 İyi deneme! Daha fazla yıldız için tekrar dene.";
+        $("feedback").className = "feedback good";
+        $("fact").classList.add("hidden");
+        $("nextBtn").classList.add("hidden");
+        $("number").textContent = "5/5";
+      }
+      function showModal() {
+        $("overlay").classList.add("show");
+      }
+      $("nextBtn").addEventListener("click", next);
+      $("hintBtn").addEventListener("click", giveHint);
+      $("restartBtn").addEventListener("click", () => {
+        index = 0;
+        render();
+      });
+      document
+        .querySelectorAll(".mode")
+        .forEach((b) =>
+          b.addEventListener("click", () => setMode(b.dataset.mode)),
+        );
+      document
+        .querySelectorAll(".diff")
+        .forEach((b) =>
+          b.addEventListener("click", () => setDifficulty(b.dataset.diff)),
+        );
+      $("modalBtn").addEventListener("click", () =>
+        $("overlay").classList.remove("show"),
+      );
+      render();
+    </script>
+  </body>
+</html>
